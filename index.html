@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Coins Investment Club</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .slide-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .slide {
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 1rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #ffd700;
+        }
+        
+        p, li {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .emoji {
+            font-size: 4rem;
+            margin: 1rem 0;
+        }
+        
+        ul {
+            list-style: none;
+            text-align: left;
+            margin: 2rem auto;
+            max-width: 600px;
+        }
+        
+        li {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #ffd700;
+        }
+        
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        .small-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 2rem;
+        }
+        
+        .signup-form {
+            max-width: 500px;
+            margin: 2rem auto;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #333;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+            margin-top: 1rem;
+        }
+        
+        .submit-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .members-list {
+            margin-top: 2rem;
+            text-align: left;
+        }
+        
+        .member {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 0.5rem 0;
+            border-left: 4px solid #ffd700;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        button {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 215, 0, 0.9);
+            color: #333;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background 0.2s;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            background: rgba(255, 215, 0, 1);
+        }
+        
+        .counter {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            font-size: 1.2rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+        }
+        
+        .success-message {
+            background: rgba(76, 175, 80, 0.3);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            border-left: 4px solid #4CAF50;
+        }
+    </style>
+</head>
+<body>
+            <div class="counter">
+        <span id="current">1</span> / <span id="total">10</span>
+    </div>
+    
+    <div id="slides">
+        <!-- Slide 1 -->
+        <div class="slide-container">
+            <div class="slide">
+                <div class="emoji">🎰🚀💸</div>
+                <h1>MEME COINS COLLECTIVE</h1>
+                <h2>För Att Tillfredsställa Gamblern I Oss</h2>
+                <p style="font-size: 1.5rem; margin-top: 2rem;">
+                    Som att gå till casinot...<br>
+                    men med <span class="highlight">potentiellt mycket bättre upside</span>
+                </p>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">
+                    En grupp vänner som <span class="highlight">lär sig tillsammans</span><br>
+                    (och har kul medan vi kanske faktiskt vinner stort<br>
+                    eller förlorar allt i sann casino-anda)
+                </p>
+                <p class="small-text">Åtminstone lär vi oss något på vägen 🤷</p>
+            </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="slide-container" style="display: none;">
+            <div class="slide">
+                <h2>Varför Tillsammans?</h2>
+                <div class="emoji">🤝</div>
+                <ul>
+                    <li>📚 <strong>Delad kunskap:</strong> Vi lär oss av varandra</li>
+                    <li>🔍 <strong>Bättre research:</strong> Fler ögon = färre missar</li>
+                    <li>💬 <strong>Diskussion:</strong> Ifrågasätt innan du investerar</li>
+                    <li>🎯 <strong>Mindre FOMO:</strong> Rationella beslut i grupp</li>
+                    <li>🎉 <strong>Roligare:</strong> Vinner vi gör vi det tillsammans!</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="slide-container" style="display: none;">
+            <div class="slide">
+                <h2>Vad Är Meme Coins?</h2>
+                <div class="emoji">🐕</div>
+                <ul>
+                    <li>🎭 Krypto baserade på internet-kultur och communities</li>
+                    <li>📈 Kan ha snabb tillväxt tack vare stark community</li>
+                    <li>🌐 Globala marknader, handlas 24/7</li>
+                    <li>💡 Låg ingångströskel - perfekt för att lära sig</li>
+                    <li>⚡ Snabb feedback på investeringsbeslut</li>
+                </ul>
+                <p style="margin-top: 2rem;">Det handlar om att <span class="highlight">förstå communities</span> och <span class="highlight">marknadspsykologi</span></p>
+            </div>
+        </div>
+        
+        <!-- Slide 4 -->
+        <div class="slide-container" style="display: none;">
+            <div class="slide">
+                <h2>Varför Nu?</h2>
+                <div class="emoji">⏰</div>
+                <ul>
+                    <li>🌊 Krypto blir mainstream - bättre att lära sig nu</li>
+                    <li>💼 Traditionella investeringar ger knappt reell avkastning</li>
+                    <li>🎓 Perfekt läromoment om decentraliserad ekonomi</li>
+                    <li>🚀 Community-driven projekt växer snabbt</li>
+                    <li>🎯 Tidig fas = större potential</li>
+                </ul>
+                <p style="margin-top: 2rem;"><span class="highlight">Vi lär oss genom att göra</span> - med säkerhetsnät i form av varandra</p>
+            </div>
+        </div>
+        
+        <!-- Slide 5 -->
+        <div class="slide-container" style="display: none;">
+            <div class="slide">
+                <h2>Vår Research-Process</h2>
+                <div class="emoji">🔬</div>
+                <ul>
+                    <li><strong>Steg 1:</strong> Någon hittar en intressant coin</li>
+                    <li><strong>Steg 2:</strong> Dela i gruppen för diskussion</li>
+                    <li><strong>Steg 3:</strong> Kollektiv research (community, roadmap, team)</li>
+                    <li><strong>Steg 4:</strong> Diskutera risker och potential</li>
+                    <li><strong>Steg 5:</strong> Var och en bestämmer själv om investering</li>
+                    <li><strong>Steg 6:</strong> Följ upp och lär av resultatet</li>
+                </ul>
+                <p style="margin-top: 2rem;"><span class="highlight">Ingen press</span> - vi delar idéer, inte order</p>
+            </div>
+        </div>
+        
+        <!-- Slide 6 -->
+        <div class="slide-container" style="display: none;">
+            <div class="slide">
+                <h2>Vad Vi Kollar På</h2>
+                <div class="emoji">📊</div>
+                <ul>
+                    <li>👥 <strong>Community:</strong> Är den aktiv och engagerad?</li>
+                    <li>🎯 <strong>Användningsfall:</strong> Satir? Utility? Bara meme?</li>
+                    <li>📱 <strong>Social presence:</strong> Twitter, Discord, Telegram</li>
+                    <li>🏗️ <strong>Team:</strong> Transparent? Doxed? Track record?</li>
+                    <li>📈 <strong>Tokenomics:</strong> Distribution, supply, liquidity</li>
+                    <li>⚠️ <strong>Red flags:</strong> Scam indicators att undvika</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Slide 7 -->
+        <div class="slide-container" style="display: none;">
+            <div class="slide">
+                <h2>Risk Management</h2>
+                <div class="emoji">🛡️</div>
+                <ul>
+                    <li>💰 <strong>Regel #1:</strong> Investera bara vad du har råd att förlora</li>
+                    <li>🎯 <strong>Regel #2:</strong> Diversifiera - inte allt på en coin</li>
+                    <li>📉 <strong>Regel #3:</strong> Sätt stop-loss i huvudet (när går du ut?)</li>
+                    <li>🧘 <strong>Regel #4:</strong> Ingen FOMO - missa en möjlighet är OK</li>
+                    <li>🤝 <strong>Regel #5:</strong> Diskutera med gruppen innan stora beslut</li>
+                </ul>
+                <p style="margin-top: 2rem;">Vi <span class="highlight">skyddar varandra</span> från dåliga beslut</p>
+            </div>
+        </div>
+        
+        <!-- Slide 8 -->
+        <div class="slide-container" style="display: none;">
+            <div class="slide">
+                <h2>Så Funkar Gruppen</h2>
+                <div class="emoji">💬</div>
+                <ul>
+                    <li>📱 Messenger chat för daglig diskussion</li>
+                    <li>🔔 Alerts när någon hittar något intressant</li>
+                    <li>📊 Dela research och analyser</li>
+                    <li>🎓 Workshops om wallet-säkerhet, scam detection, etc</li>
+                    <li>📈 Följ upp investeringar tillsammans</li>
+                    <li>🍕 IRL möten för att fira wins (eller sörja losses)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Slide 9 -->
+        <div class="slide-container" style="display: none;">
+            <div class="slide">
+                <h2>Exempel: Vad Vi Kan Lära Oss</h2>
+                <div class="emoji">🎓</div>
+                <ul>
+                    <li>🔐 Blockchain-grunder och hur krypto fungerar</li>
+                    <li>💼 Hur man sätter upp och säkrar en wallet</li>
+                    <li>📊 Teknisk och fundamental analys</li>
+                    <li>🎭 Marknadspsykologi och crowd behavior</li>
+                    <li>🛡️ Identifiera scams och rug pulls</li>
+                    <li>🌐 DeFi, staking, och andra krypto-koncept</li>
+                </ul>
+                <p style="margin-top: 2rem;">Detta är <span class="highlight">utbildning</span> som kan användas i alla investeringar</p>
+            </div>
+        </div>
+        
+        <!-- Slide 10 -->
+        <div class="slide-container" style="display: none;">
+            <div class="slide">
+                <h2>Realistiska Förväntningar</h2>
+                <div class="emoji">⚖️</div>
+                <p style="font-size: 1.4rem; margin: 2rem 0;">
+                    <span class="highlight">Sanningen:</span><br><br>
+                    🎯 Vi kommer hitta några winners<br>
+                    📉 Vi kommer ha några losers<br>
+                    📚 Vi kommer lära oss massor<br>
+                    🤝 Vi kommer ha kul på vägen<br><br>
+                    Målet är inte att bli <span class="highlight">rika över natten</span><br>
+                    utan att bli <span class="highlight">smartare investerare</span> tillsammans
+                </p>
+            </div>
+        </div>
+        
+        <!-- Slide 10 -->
+        <div class="slide-container" style="display: none;">
+            <div class="slide">
+                <h2>Så, Är Du Med? 🚀</h2>
+                <div class="emoji">🤝</div>
+                <p style="font-size: 1.5rem; margin: 2rem 0;">
+                    Vi kommer:<br><br>
+                    🎯 Hitta några winners (förhoppningsvis)<br>
+                    📉 Ha några epic fails (garanterat)<br>
+                    📚 Lära oss massor om krypto<br>
+                    😂 Skratta åt oss själva<br>
+                    🤝 Göra det tillsammans<br><br>
+                </p>
+                <p style="font-size: 1.8rem; color: #ffd700;">
+                    <strong>Bättre än att sitta ensam och FOMO:a</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="navigation">
+        <button onclick="prevSlide()">← Föregående</button>
+        <button onclick="nextSlide()">Nästa →</button>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-container');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.style.display = 'none');
+            slides[n].style.display = 'flex';
+            document.getElementById('current').textContent = n + 1;
+            currentSlide = n;
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+        
+        showSlide(0);
+    </script>
+</body>
+</html>
